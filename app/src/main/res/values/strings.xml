@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Malware Monitor</string>
+
+    <!-- main -->
+    <string name="rescan">Rescan</string>
+    <string name="monitor_button">Real-time monitor</string>
+    <string name="show_only_risky">Show only risky</string>
+    <string name="summary_fmt">%1$d apps scanned — %2$d high, %3$d medium risk</string>
+    <string name="no_signals">No risk signals</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm_uninstall_fmt">Remove \"%1$s\"?\n(%2$s)\n\nWhy it was flagged:\n%3$s</string>
+
+    <!-- monitor / accessibility -->
+    <string name="monitor_title">Real-time pop-up monitor</string>
+    <string name="accessibility_desc">Watches which app opens a window so Malware Monitor can catch the app that spawns pop-ups. It only reads the package name of the window that appears; it does not read screen content.</string>
+    <string name="grant_acc">1. Enable accessibility access</string>
+    <string name="grant_usage">2. Enable usage access</string>
+    <string name="acc_granted">Accessibility access: granted</string>
+    <string name="usage_granted">Usage access: granted</string>
+    <string name="start_watching">Start watching</string>
+    <string name="idle_hint">Grant both accesses, tap Start, then put the phone down and wait for the next pop-up.</string>
+    <string name="watching">Watching for pop-ups…</string>
+    <string name="watching_hint">Leave the phone idle (or use it as usual). The first window that appears on its own will be captured. Tap Cancel to stop.</string>
+    <string name="cancelled">Monitoring cancelled.</string>
+    <string name="caught_title">Pop-up captured</string>
+    <string name="caught_fmt">Window shown by:\n%1$s\n(%2$s)\n\nLikely initiator (foreground just before):\n%3$s\n(%4$s)</string>
+    <string name="uninstall_caught">Uninstall the culprit</string>
+</resources>
