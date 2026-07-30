@@ -4,14 +4,30 @@ An on-device Android companion to the `Diagnose-Popups.ps1` ADB toolkit. Finds a
 helps remove apps that spawn ad / browser / fake-antivirus pop-ups — running
 entirely on the phone, with the user's consent, no root and no PC required.
 
+## Download
+
+Grab the signed APK from the [Releases](../../releases/latest) page, enable
+"install from unknown sources" on the target phone, and install it. Or build
+from source (see below).
+
+## Screenshots
+
+| Scan results | Real-time monitor |
+|---|---|
+| ![Scan results](docs/screenshot-scan.png) | ![Real-time monitor](docs/screenshot-monitor.png) |
+
+*Left: risk-scored scan (shown here on a clean device — no threats). Right: the
+optional real-time pop-up monitor; "Start" stays disabled until both accesses
+are granted.*
+
 ## What it does
 
 ### V1 — Scanner + risk list + consent uninstall
 - Enumerates every third-party app (`PackageManager`, `QUERY_ALL_PACKAGES`).
 - Scores each on the same signals as the ADB `-Sweep`:
-  - **Hidden launcher icon** (can't be found in the drawer) — strongest signal
-  - **Ad-mediation SDKs** declared in the manifest (Fyber/BIGO/AppLovin/Vungle/ironSource/…)
+  - **Ad-mediation SDKs** declared in the manifest (Fyber/BIGO/AppLovin/Vungle/ironSource/…) — the strongest signal
   - **Persistence perms** — draw-over-other-apps, boot autostart, foreground service
+  - **Hidden launcher icon** (can't be found in the drawer) — a supporting signal
   - **Sideloaded** (installer not a known store) and install recency
 - Shows a ranked list with reasons and a colored risk badge.
 - **Uninstall** button fires the standard system uninstall dialog — the user
